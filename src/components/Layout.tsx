@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { Box, Container, Flex, Heading, Link, Text } from '@chakra-ui/react';
+import { Box, Container, Flex, Heading, Text } from '@chakra-ui/react';
 import { NavLink, Link as RouterLink, useLocation } from 'react-router-dom';
 import { pages } from '../data/pages';
 
@@ -62,12 +62,7 @@ function Layout({ children }: { children: ReactNode }) {
       <Box as="footer" borderTop="1px solid" borderColor="line" mt={16} py={8}>
         <Container maxW="6xl" px={{ base: 4, md: 6 }}>
           <Text fontSize="sm" color="muted">
-            Made by Saagar Arya for SOCIOL 210: Contemporary Social Problems, Duke University, Fall 2026. Every
-            number on this site links to its source on the{' '}
-            <Link asChild color="accent">
-              <RouterLink to="/sources">Sources</RouterLink>
-            </Link>{' '}
-            page.
+            Made by Saagar Arya for SOCIOL 210: Contemporary Social Problems, Duke University, Fall 2026.
           </Text>
         </Container>
       </Box>

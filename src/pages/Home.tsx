@@ -14,7 +14,7 @@ import {
   type Profile,
 } from '../data/experiment';
 
-type Stage = 'intro' | 'assigned' | 'applying' | 'results' | 'reveal';
+type Stage = 'intro' | 'choose' | 'applying' | 'results' | 'reveal';
 
 const TICK_MS = 260;
 
@@ -23,7 +23,6 @@ function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [outcomes, setOutcomes] = useState<boolean[]>([]);
   const [shown, setShown] = useState(0);
-  const [tried, setTried] = useState<Profile['id'][]>([]);
 
   // Reveal one application result per tick while applying.
   useEffect(() => {
@@ -39,26 +38,25 @@ function Home() {
     return () => window.clearTimeout(timer);
   }, [stage, shown]);
 
-  const assign = () => {
-    // Prefer a version of the applicant this visitor hasn't been yet.
-    const unseen = profiles.filter((p) => !tried.includes(p.id));
-    const pool = unseen.length > 0 ? unseen : profiles;
-    const next = pool[Math.floor(Math.random() * pool.length)];
-    setProfile(next);
-    setTried((t) => (t.includes(next.id) ? t : [...t, next.id]));
-    setOutcomes(drawOutcomes(next));
-    setShown(0);
-    setStage('assigned');
+  const goTo = (next: Stage) => {
+    setStage(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const choose = (p: Profile) => {
+    setProfile(p);
+    setOutcomes(drawOutcomes(p));
+    setShown(0);
+    goTo('applying');
   };
 
   const callbacks = outcomes.slice(0, shown).filter(Boolean).length;
 
   return (
     <Container maxW="6xl" px={{ base: 4, md: 6 }} pt={{ base: 8, md: 14 }}>
-      {stage === 'intro' && <Intro onStart={assign} />}
+      {stage === 'intro' && <Intro onStart={() => goTo('choose')} />}
 
-      {profile && stage === 'assigned' && <Assigned profile={profile} onApply={() => setStage('applying')} />}
+      {stage === 'choose' && <Choose onChoose={choose} />}
 
       {profile && (stage === 'applying' || stage === 'results') && (
         <Applying
@@ -67,14 +65,11 @@ function Home() {
           shown={shown}
           callbacks={callbacks}
           done={stage === 'results'}
-          onReveal={() => {
-            setStage('reveal');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onReveal={() => goTo('reveal')}
         />
       )}
 
-      {profile && stage === 'reveal' && <Reveal you={profile} onRetry={assign} />}
+      {profile && stage === 'reveal' && <Reveal you={profile} onRetry={() => goTo('choose')} />}
     </Container>
   );
 }
@@ -114,7 +109,7 @@ function Intro({ onStart }: { onStart: () => void }) {
           <ResumeItem label="Experience" value="Steady work in restaurants and warehouses" />
         </SimpleGrid>
         <Text mt={6} color="muted" fontSize="sm">
-          You will be randomly assigned a race and either a clean record or a felony conviction.
+          Next, choose which applicant to be. Each one has this same resume.
         </Text>
         <Button mt={6} size="lg" bg="accent" color="white" _hover={{ bg: 'ink' }} onClick={onStart}>
           Start →
@@ -135,24 +130,45 @@ function ResumeItem({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Assigned({ profile, onApply }: { profile: Profile; onApply: () => void }) {
+function Choose({ onChoose }: { onChoose: (p: Profile) => void }) {
   return (
-    <Stack gap={8} maxW="3xl" className="rise-in">
-      <Heading as="h1" fontSize={{ base: '3xl', md: '5xl' }} lineHeight={1.1}>
-        You are a <Box as="span" color="accent">{profileLabel(profile).toLowerCase()}</Box>.
-      </Heading>
-      <Prose>
-        <Text>
-          {profile.record
-            ? 'Your application lists a felony drug conviction and 18 months served.'
-            : 'Your application shows no criminal record.'}{' '}
-          Everything else matches the other applicants. You are applying for {APPLICATIONS} entry-level jobs in
-          Milwaukee. A callback means an interview or a job offer.
+    <Stack gap={8} className="rise-in">
+      <Stack gap={4} maxW="3xl">
+        <Heading as="h1" fontSize={{ base: '3xl', md: '5xl' }} lineHeight={1.1}>
+          Choose your applicant.
+        </Heading>
+        <Text fontSize={{ base: 'lg', md: 'xl' }} color="muted">
+          You will apply for {APPLICATIONS} entry-level jobs in Milwaukee. A callback means an interview or a job
+          offer.
         </Text>
-      </Prose>
-      <Button alignSelf="flex-start" size="lg" bg="accent" color="white" _hover={{ bg: 'ink' }} onClick={onApply}>
-        Apply to {APPLICATIONS} jobs →
-      </Button>
+      </Stack>
+      <SimpleGrid columns={{ base: 1, sm: 2 }} gap={4} maxW="3xl">
+        {profiles.map((p) => (
+          <Box
+            as="button"
+            key={p.id}
+            textAlign="left"
+            p={6}
+            bg="card"
+            border="1.5px solid"
+            borderColor="line"
+            borderRadius="xl"
+            transition="all 0.15s"
+            _hover={{ borderColor: 'accent', transform: 'translateY(-2px)' }}
+            onClick={() => onChoose(p)}
+          >
+            <Text fontFamily="heading" fontSize="xl" fontWeight={700}>
+              {p.race} applicant
+            </Text>
+            <Text mt={1} color="muted">
+              {p.record ? 'Felony drug conviction, 18 months served' : 'No criminal record'}
+            </Text>
+            <Text mt={4} fontWeight={600} color="accent">
+              Apply to {APPLICATIONS} jobs →
+            </Text>
+          </Box>
+        ))}
+      </SimpleGrid>
     </Stack>
   );
 }
@@ -315,9 +331,7 @@ function Reveal({ you, onRetry }: { you: Profile; onRetry: () => void }) {
         </Text>
         <Text>
           More recent studies find the same pattern. A 2022 study sent over 83,000 fake applications to 108 of the
-          largest U.S. employers, and applicants with Black names heard back less often <Cite id="kline2022" />. A
-          review of 90 hiring experiments found no overall decline in discrimination over time{' '}
-          <Cite id="quillian2023" />.
+          largest U.S. employers, and applicants with Black names heard back less often <Cite id="kline2022" />.
         </Text>
         <Text>Anyone applying for jobs right now is applying in this system.</Text>
       </Prose>
@@ -350,7 +364,7 @@ function Reveal({ you, onRetry }: { you: Profile; onRetry: () => void }) {
           ))}
         </SimpleGrid>
         <Button mt={8} variant="outline" borderColor="ink" onClick={onRetry}>
-          ↺ Try again as a different applicant
+          ← Choose another applicant
         </Button>
       </Box>
     </Stack>
