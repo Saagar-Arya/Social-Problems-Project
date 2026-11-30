@@ -1,0 +1,45 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #102433;
+  background:
+    radial-gradient(circle at top left, rgba(36, 142, 141, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(14, 116, 144, 0.1), transparent 26%),
+    linear-gradient(180deg, #f6fbfc 0%, #eef5f7 50%, #e8eff2 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/*
+ * Deliberately no global `a { color: inherit }` rule here. This file is
+ * unlayered, so it outranks Chakra's layered styles. A blanket anchor colour
+ * would override the white text on Buttons/IconButtons rendered `asChild` as
+ * anchors, leaving dark text on a solid teal background.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(22, 163, 163, 0.24);
+}
