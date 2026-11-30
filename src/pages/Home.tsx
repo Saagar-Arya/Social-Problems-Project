@@ -87,12 +87,12 @@ function Intro({ onStart }: { onStart: () => void }) {
           An experiment you can take part in
         </Text>
         <Heading as="h1" fontSize={{ base: '4xl', md: '6xl' }} lineHeight={1.05} letterSpacing="-0.02em">
-          Same résumé.
+          Same resume.
           <br />
           Different callbacks.
         </Heading>
         <Text fontSize={{ base: 'lg', md: 'xl' }} color="muted">
-          Most of us assume hiring is about qualifications: the best résumé gets the call. Sociologists test that
+          Most of us assume hiring is about qualifications: the best resume gets the call. Sociologists test that
           assumption by sending out applicants who are identical on paper and changing just one thing about them. Let's
           run that experiment with you as the applicant.
         </Text>
@@ -108,7 +108,7 @@ function Intro({ onStart }: { onStart: () => void }) {
         boxShadow="0 12px 30px rgba(28,25,23,0.06)"
       >
         <Text fontSize="xs" fontWeight={700} letterSpacing="0.1em" textTransform="uppercase" color="muted">
-          Your résumé
+          Your resume
         </Text>
         <Heading as="h2" fontSize="2xl" mt={2}>
           Entry-level job seeker, age 23
@@ -120,7 +120,7 @@ function Intro({ onStart }: { onStart: () => void }) {
           <ResumeItem label="References" value="Available on request" />
         </SimpleGrid>
         <Text mt={6} color="muted" fontSize="sm">
-          In a real audit study, every tester carries a résumé like this one, built to be equally qualified. The
+          In a real audit study, every tester carries a resume like this one, built to be equally qualified. The
           researcher then randomly assigns each tester a race and decides whether their application reveals a criminal
           record.
         </Text>
@@ -284,7 +284,7 @@ function Reveal({ you, onRetry }: { you: Profile; onRetry: () => void }) {
           The reveal
         </Text>
         <Heading as="h1" fontSize={{ base: '3xl', md: '5xl' }} lineHeight={1.1}>
-          Four applicants. One résumé.
+          Four applicants. One resume.
         </Heading>
         <Text fontSize={{ base: 'lg', md: 'xl' }} color="muted">
           Here's what happened to every version of the applicant. Out of every 100 applications, this is how many

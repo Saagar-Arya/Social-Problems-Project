@@ -9,7 +9,7 @@ function Problem() {
     <Page
       path="/problem"
       kicker="The problem"
-      title="When the best résumé doesn't get the call"
+      title="When the best resume doesn't get the call"
       intro="Hiring is supposed to reward qualifications. Decades of research show it often rewards something else."
     >
       <Section title="What is hiring discrimination?">
@@ -57,7 +57,7 @@ function Problem() {
           <Text>
             There are two versions. In an <strong>in-person audit</strong>, trained testers apply face to face, as in
             Pager's Milwaukee study <Cite id="pager2003" />. In a <strong>correspondence study</strong>, researchers
-            mail or upload thousands of fake résumés and signal race through names, as in the 83,000-application study of
+            mail or upload thousands of fake resumes and signal race through names, as in the 83,000-application study of
             large U.S. employers <Cite id="kline2022" />. Either way, if one version consistently hears back less, the
             only explanation left is the trait that changed.
           </Text>
@@ -68,7 +68,7 @@ function Problem() {
         <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={5}>
           <Stat
             value="34% vs 14%"
-            label="Callback rates for white vs. Black applicants with identical résumés and no criminal record."
+            label="Callback rates for white vs. Black applicants with identical resumes and no criminal record."
             cite={<Cite id="pager2003" />}
           />
           <Stat
