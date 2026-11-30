@@ -39,13 +39,6 @@ export const sources = {
     url: 'https://www.jdsupra.com/legalnews/will-ban-the-box-backfire-91826/',
     kind: 'News & media',
   },
-  cullen2023: {
-    short: 'Cullen, Dobbie, and Hoffman 2023',
-    full: 'Cullen, Zoë, Will Dobbie, and Mitchell Hoffman. 2023. "Increasing the Demand for Workers with a Criminal Record." Quarterly Journal of Economics 138(1):103–50.',
-    url: 'https://doi.org/10.1093/qje/qjac029',
-    research: true,
-    kind: 'Research article',
-  },
   desmond2023: {
     short: 'Desmond 2023',
     full: 'Desmond, Matthew. 2023. Poverty, by America. New York: Crown.',

@@ -98,16 +98,6 @@ const events: { year: string; title: string; body: ReactNode }[] = [
       </>
     ),
   },
-  {
-    year: '2023',
-    title: 'Insurance raises willingness to hire',
-    body: (
-      <>
-        Offering employers crime insurance or a performance review raises willingness to hire people with records from
-        39% to over 50% <Cite id="cullen2023" />.
-      </>
-    ),
-  },
 ];
 
 function BanTheBox() {

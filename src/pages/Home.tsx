@@ -329,7 +329,7 @@ function Reveal({ you, onRetry }: { you: Profile; onRetry: () => void }) {
           record cut callbacks by half for white applicants and by nearly two-thirds for Black applicants.
         </Text>
         <Text>
-          These rates come from 2001, when Devah Pager sent matched pairs of testers to apply for
+          These rates come from Devah Pager's 2001 study, which sent matched pairs of testers to apply for
           entry-level jobs in Milwaukee. Within each pair, only the criminal record varied <Cite id="pager2003" />.
         </Text>
         <Text>

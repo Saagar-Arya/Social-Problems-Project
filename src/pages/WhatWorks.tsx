@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Box, Link, SimpleGrid, Stack, Text } from '@chakra-ui/react';
+import { Box, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
 
@@ -28,15 +28,6 @@ const myths: { myth: string; fact: ReactNode }[] = [
       <>
         Hiding records widened the racial gap in callbacks <Cite id="agan2018" />, and Seattle's law had little effect{' '}
         <Cite id="rose2021" />.
-      </>
-    ),
-  },
-  {
-    myth: "Employers won't hire people with records.",
-    fact: (
-      <>
-        39% of businesses were willing, and over half were willing when offered insurance or a performance review{' '}
-        <Cite id="cullen2023" />.
       </>
     ),
   },
@@ -89,33 +80,10 @@ function WhatWorks() {
             <strong>Standardize hiring.</strong> Structured interviews and standard scoring leave less room for bias.
           </Text>
           <Text as="li">
-            <strong>Address employer concerns.</strong> Insurance or a performance review raised willingness to hire
-            people with records at lower cost than wage subsidies <Cite id="cullen2023" />.
-          </Text>
-          <Text as="li">
             <strong>Invest earlier.</strong> Shift some corrections spending into job training in poor neighborhoods{' '}
             <Cite id="western2010" />.
           </Text>
         </Stack>
-      </Section>
-
-      <Section title="What you can do">
-        <Prose>
-          <Text>
-            Check whether your state or city has a fair-chance hiring law using the{' '}
-            <Link
-              href="https://www.nelp.org/insights-research/ban-the-box-fair-chance-hiring-state-and-local-guide/"
-              target="_blank"
-              rel="noreferrer"
-              color="accent"
-              fontWeight={600}
-            >
-              National Employment Law Project's guide
-            </Link>{' '}
-            <Cite id="avery2021" />. If you end up hiring, push for structured interviews and judge applicants on
-            job-relevant history.
-          </Text>
-        </Prose>
       </Section>
     </Page>
   );
