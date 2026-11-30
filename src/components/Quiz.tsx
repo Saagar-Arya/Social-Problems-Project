@@ -82,8 +82,15 @@ export function GuessQuiz({
             // Marker track showing guess vs. real answer on the same scale.
             <Box position="relative" h="34px" mt={2} className="rise-in">
               <Box position="absolute" top="14px" left={0} right={0} h="2px" bg="line" />
-              <Marker left={pct(guess)} label="You" color="muted" />
-              <Marker left={pct(answer)} label={`Actual: ${answer}${unit}`} color="accent" />
+              {/* Labels collide when the guess is near the answer, so merge them. */}
+              {Math.abs(pct(guess) - pct(answer)) < 14 ? (
+                <Marker left={pct(answer)} label={`You and actual: ${answer}${unit}`} color="accent" />
+              ) : (
+                <>
+                  <Marker left={pct(guess)} label="You" color="muted" />
+                  <Marker left={pct(answer)} label={`Actual: ${answer}${unit}`} color="accent" />
+                </>
+              )}
             </Box>
           )}
         </Box>

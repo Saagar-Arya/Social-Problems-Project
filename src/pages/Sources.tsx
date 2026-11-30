@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Box, Flex, Link, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import { useSearchParams } from 'react-router-dom';
-import { Page, Prose, Section } from '../components/Page';
+import { Page, Section } from '../components/Page';
 import { sources, type Source, type SourceKey } from '../data/sources';
 
 const yearOf = (s: Source) => {
@@ -31,8 +31,7 @@ function Sources() {
     <Page
       path="/sources"
       kicker="Sources"
-      title="Where these numbers come from"
-      intro="Every statistic on this site comes from one of the sources below. Click any citation on the site to jump straight to it."
+      title="Sources"
     >
       <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} maxW="3xl">
         <Count n={entries.length} label="sources in total" />
@@ -81,19 +80,6 @@ function Sources() {
         </Stack>
       </Section>
 
-      <Section title="About this project">
-        <Prose>
-          <Text>
-            This site was built as a final project for SOCIOL 210: Contemporary Social Problems at Duke University. Its
-            goal is to explain hiring discrimination against Black job seekers and people with criminal records to
-            people who haven't studied it, especially students who are about to enter the job market themselves.
-          </Text>
-          <Text>
-            The experiment on the home page uses the callback rates from Pager's 2003 study. Each run shows the number
-            of callbacks that rate predicts for 20 applications; which jobs call back is randomized.
-          </Text>
-        </Prose>
-      </Section>
     </Page>
   );
 }
