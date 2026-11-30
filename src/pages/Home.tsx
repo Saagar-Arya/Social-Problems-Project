@@ -318,22 +318,24 @@ function Reveal({ you, onRetry }: { you: Profile; onRetry: () => void }) {
             </Text>
           </Box>
         ))}
+        <Button alignSelf="flex-start" variant="outline" borderColor="ink" onClick={onRetry}>
+          ← Choose another applicant
+        </Button>
       </Stack>
 
       <Prose>
         <Text>
-          A white applicant with a felony was called back about as often as a Black applicant with no record. A record
-          cut callbacks by half for white applicants and by nearly two-thirds for Black applicants.
+          A white applicant with a felony was called back about as often as a Black applicant with no record. Having a
+          record cut callbacks by half for white applicants and by nearly two-thirds for Black applicants.
         </Text>
         <Text>
-          These rates come from a real study. In 2001, Devah Pager sent matched pairs of testers to apply for
+          These rates come from 2001, when Devah Pager sent matched pairs of testers to apply for
           entry-level jobs in Milwaukee. Within each pair, only the criminal record varied <Cite id="pager2003" />.
         </Text>
         <Text>
           More recent studies find the same pattern. A 2022 study sent over 83,000 fake applications to 108 of the
           largest U.S. employers, and applicants with Black names heard back less often <Cite id="kline2022" />.
         </Text>
-        <Text>Anyone applying for jobs right now is applying in this system.</Text>
       </Prose>
 
       <Box>
@@ -363,9 +365,6 @@ function Reveal({ you, onRetry }: { you: Profile; onRetry: () => void }) {
             </RouterLink>
           ))}
         </SimpleGrid>
-        <Button mt={8} variant="outline" borderColor="ink" onClick={onRetry}>
-          ← Choose another applicant
-        </Button>
       </Box>
     </Stack>
   );
