@@ -20,24 +20,18 @@ SOCIOL 210 final project. **Due Friday, Dec. 4 by noon** (submit on Canvas: the 
 | Effort & execution | 5 | Polished interactive site, deployed live, full citations |
 | Creativity | 5 | "Guess the callback" quiz, callback simulator, ripple-effect timeline |
 
-## Site outline (one long scrolling page, sticky section nav)
+## Site structure (tabs)
 
-1. **Hook: "Who gets the call?"** Two résumés side by side: a white applicant with a felony conviction and a Black applicant with no record. The visitor guesses who gets more callbacks, then sees the answer: about the same (17% vs 14%). *(Pager 2003)*
-2. **What is hiring discrimination?** Definition in plain terms. How an **audit study** works, shown as a small diagram: matched applicants with one trait changed. Why this method is convincing evidence.
-3. **How big is it?** Stat cards:
-   - Pager's four callback rates: 34 / 17 / 14 / 5%.
-   - 83,000+ fake applications to 108 of the largest U.S. employers. Black-sounding names got fewer contacts, and the gap was concentrated in a subset of firms. *(Kline, Rose & Walters 2022)*
-   - No decline in hiring discrimination over decades of field experiments. *(Quillian & Lee 2023)*
-   - About 27% of Black men vs 5% of white men born in the late 1970s had been to prison by 34. *(Western & Pettit 2010)*
-4. **Interactive: Callback simulator.** Pick an applicant profile and click "Send 100 applications". Callbacks animate in at the Pager rates, and the page counts how many applications it takes to get 10 callbacks for each profile.
-5. **The fight over the box (claimsmaking).** All of Us or None (2004) names the problem "Ban the Box". Sandra Johnson's story *(Romney 2017)*. The laws spread *(Avery & Lu 2021)*. Then the twist: hiding records widened the racial gap *(Agan & Starr 2018)*, and Seattle's law barely helped *(Rose 2021)*.
-6. **How the story got told (media).** A timeline of the reframing: racial justice → research findings → business case (SHRM/Koch, NPR 2022 labor shortage). Show one study covered two ways *(Mother Jones vs. JD Supra, 2016)*. The SHRM survey shows a gap between what managers say and what they do.
-7. **The ripple effect (connected problems).** A clickable chain: fewer callbacks → longer job search → lower wages (−8% after 6 months unemployed at 22, *Mroz & Savage 2006*) → poverty *(Desmond 2023)* → incarceration risk → record → fewer callbacks. Family and neighborhood effects *(Western & Pettit 2010; Sampson & Loeffler 2010)*.
-8. **Myth vs. fact.** "People with records are worse workers." Not according to 1.3M enlistees *(Lundquist et al. 2018)*. "Employers just won't hire them." Willingness rises from 39% to 50%+ with insurance or a performance review *(Cullen, Dobbie & Hoffman 2023)*.
-9. **What actually works / what you can do.** Target the employer's decision rather than the applicant's disclosure: NYC's testing program *(NYC Council 2015)*, structured interviews, risk-reduction tools *(Cullen et al. 2023)*, and upstream investment *(Western & Pettit 2010)*. Reader actions: know your local fair-chance law, push your future employer's hiring practices, support reentry orgs.
-10. **Sources.** Full ASA-style reference list with links. Peer-reviewed research articles are tagged.
+| Tab | Route | What's on it |
+| --- | --- | --- |
+| **The Experiment** (home) | `/` | Visitor is randomly assigned one of Pager's four applicants (race × record), applies to 20 Milwaukee jobs, and gets callbacks at the real rate. Then the reveal of all four, three takeaways, "this was a real study", "isn't this old?" (Kline 2022, Quillian & Lee 2023), and why it matters to students. |
+| **The Problem** | `/problem` | Definition, the two linked forms (race and record), how audit and correspondence studies work (diagram), stat grid, 3 mini-quizzes, and why it happens (implicit bias, statistical discrimination). |
+| **Ban the Box** | `/ban-the-box` | Claimsmaking recipe (name / face / numbers), filterable timeline 1998–2023 tagged by framing (Justice / Evidence / Business / Law), same study with two headlines, ownership shift and say-vs-do, 2 mini-quizzes. |
+| **The Ripple Effect** | `/ripple-effect` | Clickable cycle wheel: callbacks → time out of work → bad jobs → poverty → prison → record → callbacks. Families and neighborhoods, 2 mini-quizzes, "where does it start?" |
+| **What Works** | `/what-works` | 6 myth/fact flip cards, why Ban the Box wasn't enough, 4 evidence-based fixes, a policy quiz, and what you can do. |
+| **Sources** | `/sources` | Every reference in ASA format, tagged peer-reviewed / 2021+. In-text citations site-wide link here and highlight the entry. |
 
-## Sources (20 total; requirement: ≥10, with ≥2 peer-reviewed research articles from the past 5 years)
+## Sources (22 total; requirement: ≥10, with ≥2 peer-reviewed research articles from the past 5 years)
 
 ### New: peer-reviewed research articles, 2021+ (verified)
 - Cullen, Zoë, Will Dobbie, and Mitchell Hoffman. 2023. "Increasing the Demand for Workers with a Criminal Record." *Quarterly Journal of Economics* 138(1):103–50. doi:10.1093/qje/qjac029. Field experiment on a staffing platform.
@@ -63,9 +57,12 @@ SOCIOL 210 final project. **Due Friday, Dec. 4 by noon** (submit on Canvas: the 
 - SHRM & Charles Koch Institute 2018
 - Western & Pettit 2010 (*Daedalus*)
 
-### To verify before using
-- A current "how many Americans have a criminal record" figure for the relevance section. NELP is the usual source, but check the date and number.
-- Whether Doleac & Hansen (2020, *J. Labor Econ.*) should be cited directly instead of through Crotty 2016.
+### Added while building
+- Shannon, Sarah K. S., et al. 2017. "The Growth, Scope, and Spatial Distribution of People with Felony Records in the United States, 1948–2010." *Demography* 54(5):1795–1818. About 8% of adults, and about a third of Black men, had felony records in 2010.
+- PolitiFact. 2017. "Yes, One in Three U.S. Adults Have a Criminal Record." Roughly 70M+ records when arrests are counted.
+
+### Corrections
+- Agan & Starr's racial gap goes from 7% to **45%**, not 43%.
 
 ## Build & deploy
 

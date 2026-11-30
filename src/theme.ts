@@ -1,39 +1,31 @@
 import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
 const sans = 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const serif = '"Source Serif 4", Georgia, "Times New Roman", serif';
 
 /**
- * Chakra v3 reset `teal` to a Tailwind-style scale (600 = #0d9488), which reads
- * distinctly green. This restores the v2 scale, a muted blue-green, so buttons
- * and badges keep the site's original colourway. The built-in semantic tokens
- * (`solid`, `fg`, `subtle`, etc.) all reference `{colors.teal.N}`, so overriding the
- * numeric scale is enough to carry the change everywhere.
+ * Editorial palette: warm paper background, near-black ink, one brick-red accent
+ * for emphasis, and a muted green reserved for "got a callback" moments.
  */
-const tealV2 = {
-  50: { value: '#E6FFFA' },
-  100: { value: '#B2F5EA' },
-  200: { value: '#81E6D9' },
-  300: { value: '#4FD1C5' },
-  400: { value: '#38B2AC' },
-  500: { value: '#319795' },
-  600: { value: '#2C7A7B' },
-  700: { value: '#285E61' },
-  800: { value: '#234E52' },
-  900: { value: '#1D4044' },
-  950: { value: '#14292C' },
-};
-
 const config = defineConfig({
   globalCss: {
-    // The page gradient lives on <html> (see index.css), so the body must stay
-    // transparent or Chakra's reset background would paint over it.
-    body: { bg: 'transparent', color: '#102433' },
+    body: { bg: 'paper', color: 'ink' },
   },
   theme: {
     tokens: {
-      colors: { teal: tealV2 },
+      colors: {
+        ink: { value: '#1c1917' },
+        paper: { value: '#faf7f2' },
+        card: { value: '#ffffff' },
+        muted: { value: '#6b625a' },
+        line: { value: '#e5ddd1' },
+        accent: { value: '#b4432b' },
+        accentSoft: { value: '#f6e3dc' },
+        good: { value: '#2f7d5b' },
+        goodSoft: { value: '#dcefe5' },
+      },
       fonts: {
-        heading: { value: sans },
+        heading: { value: serif },
         body: { value: sans },
       },
     },

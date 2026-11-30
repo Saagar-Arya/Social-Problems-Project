@@ -1,45 +1,97 @@
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.5;
+  line-height: 1.6;
   font-weight: 400;
-  color: #102433;
-  background:
-    radial-gradient(circle at top left, rgba(36, 142, 141, 0.16), transparent 30%),
-    radial-gradient(circle at top right, rgba(14, 116, 144, 0.1), transparent 26%),
-    linear-gradient(180deg, #f6fbfc 0%, #eef5f7 50%, #e8eff2 100%);
+  color: #1c1917;
+  background: #faf7f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  min-width: 320px;
-  min-height: 100%;
-}
-
+html,
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
-  background: transparent;
 }
 
 #root {
   min-height: 100vh;
 }
 
-/*
- * Deliberately no global `a { color: inherit }` rule here. This file is
- * unlayered, so it outranks Chakra's layered styles. A blanket anchor colour
- * would override the white text on Buttons/IconButtons rendered `asChild` as
- * anchors, leaving dark text on a solid teal background.
- */
-
 * {
   box-sizing: border-box;
 }
 
 ::selection {
-  background: rgba(22, 163, 163, 0.24);
+  background: rgba(180, 67, 43, 0.2);
+}
+
+input[type='range'] {
+  accent-color: #b4432b;
+  width: 100%;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.4s ease-out both;
+}
+
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Flip cards used on the myth/fact grid. */
+.flip {
+  perspective: 1000px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .grow-x {
+    animation: none;
+  }
+  .flip-inner {
+    transition: none;
+  }
 }
