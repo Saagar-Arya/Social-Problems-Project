@@ -45,9 +45,7 @@ const myths: { myth: string; fact: ReactNode }[] = [
     fact: (
       <>
         Prison is associated with a 40% drop in earnings, lower wages, and more unemployment. Over 20 years, about one
-        in four low earners who had been incarcerated moved up, compared with nearly two-thirds of those who had not.
-        Even low earners who scored in the bottom fifth on a military aptitude test did better, at 41%{' '}
-        <Cite id="western2010" />.
+        in four low earners who had been incarcerated moved up, compared with nearly two-thirds of those who had not. <Cite id="western2010" />.
       </>
     ),
   },
