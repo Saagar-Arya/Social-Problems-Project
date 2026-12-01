@@ -90,9 +90,9 @@ const events: { year: string; title: string; body: ReactNode }[] = [
     title: "Seattle's law shows little effect",
     body: (
       <>
-        Seattle&rsquo;s 2013 law kept most employers from asking about records on the application, but they could
-        still run a background check later in hiring. A study using Washington State records of people with criminal
-        convictions found their employment and earnings barely changed after the law took effect{' '}
+        Seattle&rsquo;s 2013 law kept employers from asking about records until after an initial screening, but they
+        could still run a background check before hiring. A study tracking about 300,000 people with records in
+        Washington State found no clear sign that their employment or earnings improved after the law{' '}
         <Cite id="rose2021" />.
       </>
     ),
