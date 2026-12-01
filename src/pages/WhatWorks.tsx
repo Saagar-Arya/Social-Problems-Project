@@ -23,11 +23,12 @@ const myths: { myth: string; fact: ReactNode }[] = [
     ),
   },
   {
-    myth: 'Ban the Box fixed the problem.',
+    myth: 'Taking the criminal record question off job applications fixed the problem.',
     fact: (
       <>
-        Hiding records widened the racial gap in callbacks <Cite id="agan2018" />, and Seattle's law had little effect{' '}
-        <Cite id="rose2021" />.
+        When employers could no longer see records, some seemed to assume Black applicants had one, and the gap between
+        white and Black applicants grew <Cite id="agan2018" />. In Seattle, the change did not help people with records
+        find work <Cite id="rose2021" />.
       </>
     ),
   },
@@ -44,7 +45,9 @@ const myths: { myth: string; fact: ReactNode }[] = [
     myth: "Once you've served your time, you're done paying.",
     fact: (
       <>
-        Prison is associated with a 40% drop in earnings, and the losses last <Cite id="western2010" />.
+        Prison is associated with a 40% drop in earnings, lower wages, and more unemployment. Over 20 years, about one
+        in four low earners who had been incarcerated moved up, compared with nearly two-thirds of those who had not{' '}
+        <Cite id="western2010" />.
       </>
     ),
   },
