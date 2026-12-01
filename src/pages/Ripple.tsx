@@ -10,11 +10,11 @@ type Node = { short: string; stat: string; body: ReactNode };
 const cycle: Node[] = [
   {
     short: 'Fewer callbacks',
-    stat: '5%',
+    stat: '14%',
     body: (
       <>
-        Black applicants with a record were called back 5% of the time, compared with 34% for white applicants without
-        one <Cite id="pager2003" />.
+        With the same resume and no record, Black applicants were called back 14% of the time, compared with 34% for
+        white applicants. A record cut Black applicants&rsquo; callbacks to 5% <Cite id="pager2003" />.
       </>
     ),
   },
@@ -23,8 +23,9 @@ const cycle: Node[] = [
     stat: '−8%',
     body: (
       <>
-        Six months of unemployment at age 22 lowers wages by about 8% the following year. The loss lasts up to a decade{' '}
-        <Cite id="mroz2006" />.
+        Fewer callbacks mean longer job searches and more time out of work, and that falls hardest on Black applicants
+        and people with records. Time out of work early is costly for any young worker. Six months of unemployment at
+        age 22 lowers wages by about 8% the following year, and the loss lasts up to a decade <Cite id="mroz2006" />.
       </>
     ),
   },
@@ -78,7 +79,6 @@ function Ripple() {
       path="/ripple-effect"
       kicker="The ripple effect"
       title="Hiring, poverty, and incarceration"
-      intro="Each one feeds the others. Click a step to follow the cycle."
     >
       <Section>
         <SimpleGrid columns={{ base: 1, lg: 2 }} gap={{ base: 8, lg: 12 }} alignItems="center">
