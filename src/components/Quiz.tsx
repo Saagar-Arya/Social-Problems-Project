@@ -10,14 +10,6 @@ const card = {
   maxW: '3xl',
 };
 
-function QuizLabel() {
-  return (
-    <Text fontSize="xs" fontWeight={700} letterSpacing="0.1em" textTransform="uppercase" color="accent">
-      Quick quiz
-    </Text>
-  );
-}
-
 /**
  * Guess-the-number quiz: the reader commits to a guess on a slider before the
  * real figure is shown, so the gap between expectation and reality registers.
@@ -53,7 +45,6 @@ export function GuessQuiz({
   return (
     <Box {...card}>
       <Stack gap={4}>
-        <QuizLabel />
         <Text asChild fontFamily="heading" fontSize={{ base: 'xl', md: '2xl' }} lineHeight={1.3}>
           <label htmlFor={inputId}>{question}</label>
         </Text>
@@ -147,7 +138,6 @@ export function ChoiceQuiz({
   return (
     <Box {...card}>
       <Stack gap={4}>
-        <QuizLabel />
         <Text fontFamily="heading" fontSize={{ base: 'xl', md: '2xl' }} lineHeight={1.3}>
           {question}
         </Text>

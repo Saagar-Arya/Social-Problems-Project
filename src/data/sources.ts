@@ -102,13 +102,6 @@ export const sources = {
     url: 'https://www.politifact.com/factchecks/2017/aug/18/andrew-cuomo/yes-one-three-us-adults-have-criminal-record/',
     kind: 'Fact-check',
   },
-  quillian2023: {
-    short: 'Quillian and Lee 2023',
-    full: 'Quillian, Lincoln, and John J. Lee. 2023. "Trends in Racial and Ethnic Discrimination in Hiring in Six Western Countries." Proceedings of the National Academy of Sciences 120(6):e2212875120.',
-    url: 'https://doi.org/10.1073/pnas.2212875120',
-    research: true,
-    kind: 'Research article',
-  },
   romney2017: {
     short: 'Romney 2017',
     full: 'Romney, Lee. 2017. "Ex-Inmates Win New Law Requiring California Employers to \'Ban the Box.\'" CalMatters, October 14.',

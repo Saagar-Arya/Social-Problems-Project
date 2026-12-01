@@ -21,18 +21,3 @@ export const APPLICATIONS = 20;
 
 /** Expected callbacks out of APPLICATIONS at this profile's real rate. */
 export const expectedCallbacks = (p: Profile) => Math.round((p.rate / 100) * APPLICATIONS);
-
-/**
- * Which of the 20 applications get a callback: exactly the expected count,
- * at random positions, so every run reflects the study's real rate rather than
- * luck of the draw.
- */
-export function drawOutcomes(p: Profile): boolean[] {
-  const hits = expectedCallbacks(p);
-  const outcomes = Array.from({ length: APPLICATIONS }, (_, i) => i < hits);
-  for (let i = outcomes.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [outcomes[i], outcomes[j]] = [outcomes[j], outcomes[i]];
-  }
-  return outcomes;
-}

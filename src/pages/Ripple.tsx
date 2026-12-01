@@ -3,6 +3,7 @@ import { Box, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
 import { ChoiceQuiz } from '../components/Quiz';
+import Stat from '../components/Stat';
 
 type Node = { short: string; stat: string; body: ReactNode };
 
@@ -82,6 +83,13 @@ function Ripple() {
             others. Click each step to follow the cycle.
           </Text>
         </Prose>
+        <Box maxW="sm" mt={6}>
+          <Stat
+            value="8%"
+            label="Share of U.S. adults with a felony conviction in 2010, about 19 million people."
+            cite={<Cite id="shannon2017" />}
+          />
+        </Box>
       </Section>
 
       <Section>
@@ -113,17 +121,6 @@ function Ripple() {
       </Section>
 
       <Section title="Families and neighborhoods">
-        <Prose>
-          <Text>
-            By 2008, about one in nine Black children had a parent in prison or jail. Incarceration is strongly linked to
-            divorce, separation, and behavioral problems in children <Cite id="western2010" />. It is also concentrated
-            in the most disadvantaged neighborhoods, and high incarceration predicts those neighborhoods becoming more
-            disadvantaged later <Cite id="sampson2010" />.
-          </Text>
-        </Prose>
-      </Section>
-
-      <Section title="Test yourself">
         <ChoiceQuiz
           question="By 2008, how many Black children in the U.S. had a parent in prison or jail?"
           options={['About 1 in 100', 'About 1 in 40', 'About 1 in 9', 'About 1 in 2']}
@@ -134,6 +131,15 @@ function Ripple() {
             </Text>
           }
         />
+        <Box mt={6}>
+          <Prose>
+            <Text>
+              Incarceration is strongly linked to divorce, separation, and behavioral problems in children{' '}
+              <Cite id="western2010" />. It is also concentrated in the most disadvantaged neighborhoods, and high
+              incarceration predicts those neighborhoods becoming more disadvantaged later <Cite id="sampson2010" />.
+            </Text>
+          </Prose>
+        </Box>
       </Section>
 
       <Section title="Where it starts">

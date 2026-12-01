@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Box, Flex, Heading, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
-import { ChoiceQuiz } from '../components/Quiz';
 
 const events: { year: string; title: string; body: ReactNode }[] = [
   {
@@ -179,19 +178,6 @@ function BanTheBox() {
         </Text>
       </Section>
 
-      <Section title="Test yourself">
-        <ChoiceQuiz
-          question="After Ban the Box laws hid criminal records from employers, what happened to the racial gap in callbacks?"
-          options={['It disappeared', 'It stayed the same', 'It grew']}
-          correct={2}
-          reveal={
-            <Text>
-              It grew from about 7% to 45%, likely because some employers used race as a stand-in for a record{' '}
-              <Cite id="agan2018" />.
-            </Text>
-          }
-        />
-      </Section>
     </Page>
   );
 }

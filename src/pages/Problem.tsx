@@ -1,9 +1,8 @@
-import { SimpleGrid, Text } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
 import AuditComparison from '../components/AuditComparison';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
 import { GuessQuiz } from '../components/Quiz';
-import Stat from '../components/Stat';
 
 function Problem() {
   return (
@@ -44,46 +43,19 @@ function Problem() {
         </Prose>
       </Section>
 
-      <Section title="How big it is">
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={5} maxW="4xl">
-          <Stat
-            value="34% vs 14%"
-            label="Callback rates for white and Black applicants with the same resume and no record."
-            cite={<Cite id="pager2003" />}
-          />
-          <Stat
-            value="90 studies"
-            label="Hiring experiments across six countries. Together they show no overall decline in discrimination over time."
-            cite={<Cite id="quillian2023" />}
-          />
-          <Stat
-            value="8%"
-            label="Share of U.S. adults with a felony conviction in 2010, about 19 million people."
-            cite={<Cite id="shannon2017" />}
-          />
-          <Stat
-            value="27% vs 5%"
-            label="Share of Black and white men born in the late 1970s who had been to prison by age 34."
-            cite={<Cite id="western2010" />}
-          />
-        </SimpleGrid>
-      </Section>
-
-      <Section title="Test yourself">
+      <Section title="Why it happens">
         <GuessQuiz
           question="What percent of Black men in the U.S. had a felony conviction in 2010?"
           answer={33}
           initial={10}
           reveal={
             <Text>
-              About one in three, compared with 8% of all adults <Cite id="shannon2017" />. An employer that screens out
-              everyone with a record screens out a large share of Black men, even without considering race.
+              About one in three <Cite id="shannon2017" />. An employer that screens out everyone with a record screens
+              out a large share of Black men, even without considering race.
             </Text>
           }
         />
-      </Section>
-
-      <Section title="Why it happens">
+        <Box mt={8} />
         <Prose>
           <Text>
             Some of the bias is explicit. Some is likely implicit, with employers favoring white applicants without
