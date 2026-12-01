@@ -94,10 +94,10 @@ export function GuessQuiz({
           <Stack gap={3} className="rise-in">
             <Text fontWeight={600} color={close ? 'good' : 'accent'}>
               {diff === 0
-                ? `Exactly right. The real number is ${answer}${unit}.`
+                ? 'Correct.'
                 : close
                 ? `Close! The real number is ${answer}${unit}.`
-                : `The real number is ${answer}${unit}. You were off by ${diff}${unit === '%' ? ' points' : unit}.`}
+                : `The real number is ${answer}${unit}.`}
             </Text>
             <Box color="ink" lineHeight={1.7}>
               {reveal}
