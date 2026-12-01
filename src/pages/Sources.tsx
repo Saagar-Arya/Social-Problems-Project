@@ -55,6 +55,11 @@ function Sources() {
         </Stack>
       </Section>
 
+      <Section title="Use of AI">
+        <Text maxW="3xl" lineHeight={1.7}>
+          I used Claude (an AI tool) to help build this website.
+        </Text>
+      </Section>
     </Page>
   );
 }
