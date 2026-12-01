@@ -1,4 +1,5 @@
-import { Box, Flex, SimpleGrid, Stack, Text } from '@chakra-ui/react';
+import { SimpleGrid, Text } from '@chakra-ui/react';
+import AuditComparison from '../components/AuditComparison';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
 import { GuessQuiz } from '../components/Quiz';
@@ -6,7 +7,7 @@ import Stat from '../components/Stat';
 
 function Problem() {
   return (
-    <Page path="/problem" kicker="The problem" title="Hiring discrimination">
+    <Page path="/" kicker="The problem" title="Hiring discrimination">
       <Section title="What it is">
         <Prose>
           <Text>
@@ -25,16 +26,20 @@ function Problem() {
       <Section title="How researchers measure it">
         <Prose>
           <Text>
-            Employers rarely admit to discrimination, so researchers use audit studies. They create applicants who are
-            identical except for one trait and compare how often each one is called back.
+            Employers rarely admit to discrimination, so researchers send out fake applicants who are identical except
+            for one or two traits, then count how many employers respond to each.
+          </Text>
+          <Text>
+            In one well-known study, Devah Pager sent pairs of young men to apply for entry-level jobs in Milwaukee. The
+            four applicants below have the same resume. Only their race and whether they have a criminal record differ{' '}
+            <Cite id="pager2003" />.
           </Text>
         </Prose>
-        <AuditDiagram />
+        <AuditComparison />
         <Prose>
           <Text>
-            Some audit studies send trained testers to apply in person <Cite id="pager2003" />. Others send fake
-            resumes and signal race through names <Cite id="kline2022" />. If one version is consistently called back
-            less, the trait that changed is the only explanation.
+            More recent studies find the same pattern. A 2022 study sent over 83,000 fake applications to 108 of the
+            largest U.S. employers, and applicants with Black names heard back less often <Cite id="kline2022" />.
           </Text>
         </Prose>
       </Section>
@@ -92,43 +97,6 @@ function Problem() {
         </Prose>
       </Section>
     </Page>
-  );
-}
-
-/** Two matched applications that differ in one highlighted line. */
-function AuditDiagram() {
-  const rows = ['Age 23', 'High school diploma', 'Same work history'];
-  return (
-    <Flex gap={{ base: 3, md: 6 }} my={8} align="stretch" maxW="3xl" direction={{ base: 'column', sm: 'row' }}>
-      {[
-        { name: 'Applicant A', diff: 'No criminal record', hit: 'Called back' },
-        { name: 'Applicant B', diff: 'Felony conviction', hit: 'No response' },
-      ].map((a, i) => (
-        <Box key={a.name} flex="1" bg="card" border="1px solid" borderColor="line" borderRadius="xl" p={5}>
-          <Text fontWeight={700}>{a.name}</Text>
-          <Stack gap={1.5} mt={3} fontSize="sm">
-            {rows.map((r) => (
-              <Text key={r} color="muted">
-                ✓ {r}
-              </Text>
-            ))}
-            <Text
-              fontWeight={700}
-              bg={i === 0 ? 'goodSoft' : 'accentSoft'}
-              color={i === 0 ? 'good' : 'accent'}
-              px={2}
-              py={1}
-              borderRadius="md"
-            >
-              {a.diff}
-            </Text>
-          </Stack>
-          <Text mt={4} pt={3} borderTop="1px dashed" borderColor="line" fontWeight={600} color={i === 0 ? 'good' : 'muted'}>
-            {a.hit}
-          </Text>
-        </Box>
-      ))}
-    </Flex>
   );
 }
 

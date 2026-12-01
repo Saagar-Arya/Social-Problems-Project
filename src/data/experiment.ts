@@ -17,35 +17,10 @@ export const profiles: Profile[] = [
   { id: 'br', race: 'Black', record: true, rate: 5 },
 ];
 
-export const profileLabel = (p: Profile) => `${p.race} applicant, ${p.record ? 'felony record' : 'no record'}`;
-
 export const APPLICATIONS = 20;
 
 /** Expected callbacks out of APPLICATIONS at this profile's real rate. */
 export const expectedCallbacks = (p: Profile) => Math.round((p.rate / 100) * APPLICATIONS);
-
-export const jobs = [
-  { title: 'Warehouse associate', employer: 'Lakeshore Distribution' },
-  { title: 'Line cook', employer: 'Third Ward Grill' },
-  { title: 'Delivery driver', employer: 'Cream City Courier' },
-  { title: 'Cashier', employer: 'Northside Market' },
-  { title: 'Production worker', employer: 'Menomonee Valley Plastics' },
-  { title: 'Server', employer: 'The Brass Rail Diner' },
-  { title: 'Customer service rep', employer: 'Great Lakes Insurance Group' },
-  { title: 'Stock clerk', employer: 'Hometown Hardware' },
-  { title: 'Dishwasher', employer: 'Riverwalk Bistro' },
-  { title: 'Retail sales associate', employer: 'Bay View Outfitters' },
-  { title: 'Janitorial staff', employer: 'BrightClean Services' },
-  { title: 'Assembly line worker', employer: 'Badger Components' },
-  { title: 'Shipping clerk', employer: 'Port Supply Co.' },
-  { title: 'Restaurant host', employer: 'Lakefront Steakhouse' },
-  { title: 'Mover', employer: 'Two Rivers Moving' },
-  { title: 'Landscaping crew', employer: 'Greenway Grounds' },
-  { title: 'Packer', employer: 'Midwest Fulfillment' },
-  { title: 'Front desk clerk', employer: 'Harbor Inn & Suites' },
-  { title: 'Kitchen prep', employer: 'Fresh Start Catering' },
-  { title: 'Parts counter clerk', employer: 'Southside Auto Supply' },
-] as const;
 
 /**
  * Which of the 20 applications get a callback: exactly the expected count,
