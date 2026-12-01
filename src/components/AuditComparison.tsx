@@ -43,14 +43,12 @@ function AuditComparison() {
                 ))}
               </SimpleGrid>
 
-              <Flex mt={4} align="baseline" gap={2}>
-                <Text fontFamily="heading" fontSize="4xl" fontWeight={700} lineHeight={1}>
-                  {hits}
-                </Text>
-                <Text fontSize="sm" color="muted">
-                  of {APPLICATIONS} called back
-                </Text>
-              </Flex>
+              <Text mt={4} fontFamily="heading" fontSize="4xl" fontWeight={700} lineHeight={1}>
+                {p.rate}%
+              </Text>
+              <Text mt={1} fontSize="sm" color="muted">
+                called back (about {hits} of {APPLICATIONS})
+              </Text>
             </Box>
           );
         })}
