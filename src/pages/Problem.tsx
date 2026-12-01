@@ -58,12 +58,8 @@ function Problem() {
         <Box mt={8} />
         <Prose>
           <Text>
-            Some of the bias is explicit. Some is likely implicit, with employers favoring white applicants without
-            realizing it.
-          </Text>
-          <Text>
-            Some employers also treat race as a stand-in for a criminal record, assuming Black applicants are more
-            likely to have one even when they do not <Cite id="agan2018" />.
+            Some of the bias is explicit. Some is also likely implicit, with employers favoring white applicants without
+            realizing it. 
           </Text>
         </Prose>
       </Section>

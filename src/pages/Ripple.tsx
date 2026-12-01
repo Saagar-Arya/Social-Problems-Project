@@ -10,7 +10,7 @@ type Node = { short: string; stat: string; body: ReactNode };
 const cycle: Node[] = [
   {
     short: 'Fewer callbacks',
-    stat: '14%',
+    stat: '14%/5%',
     body: (
       <>
         With the same resume and no record, Black applicants were called back 14% of the time, compared with 34% for
