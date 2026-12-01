@@ -11,7 +11,7 @@ export type Source = {
   url?: string;
   /** Peer-reviewed article that tests hypotheses with data. */
   research?: boolean;
-  kind: 'Research article' | 'Book' | 'News & media' | 'Policy & advocacy' | 'Law' | 'Fact-check';
+  kind: 'Research article' | 'Journal article' | 'Book' | 'News & media' | 'Policy & advocacy' | 'Law' | 'Fact-check';
 };
 
 export const sources = {
@@ -27,11 +27,6 @@ export const sources = {
     full: 'Avery, Beth, and Han Lu. 2021. "Ban the Box: U.S. Cities, Counties, and States Adopt Fair Hiring Policies." National Employment Law Project.',
     url: 'https://www.nelp.org/insights-research/ban-the-box-fair-chance-hiring-state-and-local-guide/',
     kind: 'Policy & advocacy',
-  },
-  best2017: {
-    short: 'Best 2017',
-    full: 'Best, Joel. 2017. Social Problems. 3rd ed. New York: W. W. Norton & Company.',
-    kind: 'Book',
   },
   crotty2016: {
     short: 'Crotty 2016',
@@ -97,8 +92,8 @@ export const sources = {
     kind: 'News & media',
   },
   politifact2017: {
-    short: 'PolitiFact 2017',
-    full: 'PolitiFact. 2017. "Yes, One in Three U.S. Adults Have a Criminal Record." PolitiFact New York, August 18.',
+    short: 'Clark 2017',
+    full: 'Clark, Dan. 2017. "Yes, One in Three U.S. Adults Have a Criminal Record." PolitiFact New York, August 18.',
     url: 'https://www.politifact.com/factchecks/2017/aug/18/andrew-cuomo/yes-one-three-us-adults-have-criminal-record/',
     kind: 'Fact-check',
   },
@@ -119,7 +114,7 @@ export const sources = {
     short: 'Sampson and Loeffler 2010',
     full: 'Sampson, Robert J., and Charles Loeffler. 2010. "Punishment\'s Place: The Local Concentration of Mass Incarceration." Daedalus 139(3):20–31.',
     url: 'https://doi.org/10.1162/DAED_a_00020',
-    kind: 'Research article',
+    kind: 'Journal article',
   },
   shannon2017: {
     short: 'Shannon et al. 2017',
@@ -138,7 +133,7 @@ export const sources = {
     short: 'Western and Pettit 2010',
     full: 'Western, Bruce, and Becky Pettit. 2010. "Incarceration and Social Inequality." Daedalus 139(3):8–19.',
     url: 'https://www.jstor.org/stable/20749838',
-    kind: 'Research article',
+    kind: 'Journal article',
   },
 } satisfies Record<string, Source>;
 

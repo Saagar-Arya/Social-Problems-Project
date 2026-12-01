@@ -3,7 +3,6 @@ import { Box, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
 import { ChoiceQuiz } from '../components/Quiz';
-import Stat from '../components/Stat';
 
 type Node = { short: string; stat: string; body: ReactNode };
 
@@ -79,17 +78,11 @@ function Ripple() {
       <Section>
         <Prose>
           <Text>
-            Hiring discrimination is hard to separate from poverty and mass incarceration, because each one feeds the
-            others. Click each step to follow the cycle.
+            In 2010, about 8% of U.S. adults, roughly 19 million people, had a felony conviction{' '}
+            <Cite id="shannon2017" />. For them, hiring discrimination is hard to separate from poverty and mass
+            incarceration, because each one feeds the others. Click each step to follow the cycle.
           </Text>
         </Prose>
-        <Box maxW="sm" mt={6}>
-          <Stat
-            value="8%"
-            label="Share of U.S. adults with a felony conviction in 2010, about 19 million people."
-            cite={<Cite id="shannon2017" />}
-          />
-        </Box>
       </Section>
 
       <Section>
