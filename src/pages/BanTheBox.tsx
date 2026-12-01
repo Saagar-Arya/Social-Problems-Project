@@ -70,7 +70,8 @@ const events: { year: string; title: string; body: ReactNode }[] = [
     title: "California's Fair Chance Act",
     body: (
       <>
-        Most employers cannot ask about criminal history until after a conditional job offer <Cite id="romney2017" />.
+        Most employers cannot ask about criminal history until after they offer the applicant the job{' '}
+        <Cite id="romney2017" />.
       </>
     ),
   },
@@ -79,7 +80,8 @@ const events: { year: string; title: string; body: ReactNode }[] = [
     title: 'Employer groups promote second chance hiring',
     body: (
       <>
-        SHRM and the Charles Koch Institute make a business case for hiring people with records <Cite id="shrm2018" />.
+        A national human resources group and a policy think tank make a business case for hiring people with records{' '}
+        <Cite id="shrm2018" />.
       </>
     ),
   },
@@ -89,15 +91,6 @@ const events: { year: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         The law did not meaningfully improve job outcomes for people with records <Cite id="rose2021" />.
-      </>
-    ),
-  },
-  {
-    year: '2022',
-    title: 'The labor shortage',
-    body: (
-      <>
-        Employers turn to people with records to fill open jobs <Cite id="herring2022" />.
       </>
     ),
   },

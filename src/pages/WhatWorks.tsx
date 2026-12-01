@@ -35,8 +35,8 @@ const myths: { myth: string; fact: ReactNode }[] = [
     myth: 'Only a few people have records.',
     fact: (
       <>
-        About 8% of U.S. adults had a felony conviction in 2010 <Cite id="shannon2017" />. Counting arrests, about one
-        in three adults has a record <Cite id="politifact2017" />.
+        About 8% of U.S. adults, roughly 19 million people, had a felony conviction in 2010. For Black men, it was
+        about one in three <Cite id="shannon2017" />.
       </>
     ),
   },
@@ -45,7 +45,8 @@ const myths: { myth: string; fact: ReactNode }[] = [
     fact: (
       <>
         Prison is associated with a 40% drop in earnings, lower wages, and more unemployment. Over 20 years, about one
-        in four low earners who had been incarcerated moved up, compared with nearly two-thirds of those who had not. <Cite id="western2010" />.
+        in four low earners who had been incarcerated moved up, compared with nearly two-thirds of those who had not{' '}
+        <Cite id="western2010" />.
       </>
     ),
   },
@@ -81,8 +82,8 @@ function WhatWorks() {
             <strong>Standardize hiring.</strong> Structured interviews and standard scoring leave less room for bias.
           </Text>
           <Text as="li">
-            <strong>Invest earlier.</strong> Shift some corrections spending into job training in poor neighborhoods{' '}
-            <Cite id="western2010" />.
+            <strong>Invest earlier.</strong> Move some of the $70 billion spent on prisons each year into job training
+            in poor neighborhoods <Cite id="western2010" />.
           </Text>
         </Stack>
       </Section>

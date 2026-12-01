@@ -33,12 +33,6 @@ export const sources = {
     full: 'Desmond, Matthew. 2023. Poverty, by America. New York: Crown.',
     kind: 'Book',
   },
-  herring2022: {
-    short: 'Herring 2022',
-    full: 'Herring, An-Li. 2022. "Employers Are Opening Opportunities to Formerly Incarcerated People to Fill Vacancies." NPR, May 8.',
-    url: 'https://www.npr.org/transcripts/1097458591',
-    kind: 'News & media',
-  },
   kline2022: {
     short: 'Kline, Rose, and Walters 2022',
     full: 'Kline, Patrick, Evan K. Rose, and Christopher R. Walters. 2022. "Systemic Discrimination Among Large U.S. Employers." Quarterly Journal of Economics 137(4):1963–2036.',
@@ -78,12 +72,6 @@ export const sources = {
     url: 'https://doi.org/10.1086/374403',
     research: true,
     kind: 'Research article',
-  },
-  politifact2017: {
-    short: 'Clark 2017',
-    full: 'Clark, Dan. 2017. "How Many U.S. Adults Have a Criminal Record? Depends on How You Define It." PolitiFact, August 18.',
-    url: 'https://www.politifact.com/factchecks/2017/aug/18/andrew-cuomo/yes-one-three-us-adults-have-criminal-record/',
-    kind: 'Fact-check',
   },
   romney2017: {
     short: 'Romney 2017',

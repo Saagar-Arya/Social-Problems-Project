@@ -136,7 +136,7 @@ function Ripple() {
             By the time an employer looks at an application, poverty and incarceration have already shaped who is
             applying and what is on their record. The research mostly shows these problems moving together rather than
             in a clear order, so hiring rules alone are unlikely to close the gap. One proposal is to move part of the
-            money spent on corrections into job training and employment in poor neighborhoods{' '}
+            $70 billion spent on prisons each year into job training and employment in poor neighborhoods{' '}
             <Cite id="western2010" />.
           </Text>
         </Prose>

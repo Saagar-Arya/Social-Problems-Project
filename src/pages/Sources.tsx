@@ -1,15 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { Box, Flex, Link, SimpleGrid, Stack, Text } from '@chakra-ui/react';
+import { Box, Link, Stack, Text } from '@chakra-ui/react';
 import { useSearchParams } from 'react-router-dom';
 import { Page, Section } from '../components/Page';
 import { sources, type Source, type SourceKey } from '../data/sources';
-
-const yearOf = (s: Source) => {
-  const m = s.full.match(/\b(19|20)\d{2}\b/);
-  return m ? Number(m[0]) : 0;
-};
-
-const RECENT_CUTOFF = 2021;
 
 function Sources() {
   const [params] = useSearchParams();
@@ -24,8 +17,6 @@ function Sources() {
   }, [highlight]);
 
   const entries = (Object.entries(sources) as [SourceKey, Source][]).sort((a, b) => a[1].full.localeCompare(b[1].full));
-  const research = entries.filter(([, s]) => s.research);
-  const recentResearch = research.filter(([, s]) => yearOf(s) >= RECENT_CUTOFF);
 
   return (
     <Page
@@ -33,20 +24,9 @@ function Sources() {
       kicker="Sources"
       title="Sources"
     >
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap={4} maxW="3xl">
-        <Count n={entries.length} label="sources in total" />
-        <Count n={research.length} label="peer-reviewed research articles" />
-        <Count n={recentResearch.length} label={`research articles published ${RECENT_CUTOFF} or later`} />
-      </SimpleGrid>
-
-      <Section title="References">
-        <Flex gap={4} mb={6} wrap="wrap" fontSize="sm">
-          <Legend color="accent" label="Peer-reviewed research article (tests hypotheses with data)" />
-          <Legend color="good" label={`Published ${RECENT_CUTOFF} or later`} />
-        </Flex>
+      <Section>
         <Stack gap={3} maxW="4xl">
           {entries.map(([key, s]) => {
-            const recent = yearOf(s) >= RECENT_CUTOFF;
             const isHighlighted = key === highlight;
             return (
               <Box
@@ -61,11 +41,6 @@ function Sources() {
                 borderRadius="lg"
                 transition="background 0.3s"
               >
-                <Flex gap={2} wrap="wrap" mb={2}>
-                  <Tag color="muted">{s.kind}</Tag>
-                  {s.research && <Tag color="accent">Peer-reviewed research</Tag>}
-                  {s.research && recent && <Tag color="good">{`${RECENT_CUTOFF}+`}</Tag>}
-                </Flex>
                 <Text lineHeight={1.65} pl={6} textIndent="-1.5rem">
                   {s.full}
                 </Text>
@@ -81,46 +56,6 @@ function Sources() {
       </Section>
 
     </Page>
-  );
-}
-
-function Count({ n, label }: { n: number; label: string }) {
-  return (
-    <Box bg="card" border="1px solid" borderColor="line" borderRadius="xl" p={5}>
-      <Text fontFamily="heading" fontSize="4xl" fontWeight={700} color="accent" lineHeight={1}>
-        {n}
-      </Text>
-      <Text mt={2} color="muted" fontSize="sm">
-        {label}
-      </Text>
-    </Box>
-  );
-}
-
-function Tag({ color, children }: { color: string; children: string }) {
-  return (
-    <Text
-      as="span"
-      fontSize="xs"
-      fontWeight={700}
-      px={2}
-      py={0.5}
-      borderRadius="full"
-      border="1px solid"
-      borderColor={color}
-      color={color}
-    >
-      {children}
-    </Text>
-  );
-}
-
-function Legend({ color, label }: { color: string; label: string }) {
-  return (
-    <Flex align="center" gap={2}>
-      <Box w="10px" h="10px" borderRadius="full" bg={color} />
-      <Text color="muted">{label}</Text>
-    </Flex>
   );
 }
 
