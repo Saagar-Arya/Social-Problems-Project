@@ -75,7 +75,7 @@ export function GuessQuiz({
               <Box position="absolute" top="14px" left={0} right={0} h="2px" bg="line" />
               {/* Labels collide when the guess is near the answer, so merge them. */}
               {Math.abs(pct(guess) - pct(answer)) < 14 ? (
-                <Marker left={pct(answer)} label={`You and actual: ${answer}${unit}`} color="accent" />
+                <Marker left={pct(answer)} label={diff === 0 ? `You: ${answer}${unit}` : `You and actual: ${answer}${unit}`} color="accent" />
               ) : (
                 <>
                   <Marker left={pct(guess)} label="You" color="muted" />
@@ -93,7 +93,9 @@ export function GuessQuiz({
         ) : (
           <Stack gap={3} className="rise-in">
             <Text fontWeight={600} color={close ? 'good' : 'accent'}>
-              {close
+              {diff === 0
+                ? `Exactly right. The real number is ${answer}${unit}.`
+                : close
                 ? `Close! The real number is ${answer}${unit}.`
                 : `The real number is ${answer}${unit}. You were off by ${diff}${unit === '%' ? ' points' : unit}.`}
             </Text>
