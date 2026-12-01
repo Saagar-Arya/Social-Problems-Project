@@ -58,7 +58,10 @@ const events: { year: string; title: string; body: ReactNode }[] = [
     title: 'A study finds the racial gap grew',
     body: (
       <>
-        After the laws took effect, the racial gap in callbacks widened <Cite id="agan2018" />.
+        Researchers sent fake applications in New Jersey and New York City before and after both passed Ban the Box
+        laws. Once employers could no longer ask about records, white applicants went from getting about 7% more
+        callbacks than similar Black applicants to about 45% more. Without the box, some employers seemed to assume
+        Black applicants had a record <Cite id="agan2018" />.
       </>
     ),
   },

@@ -62,9 +62,8 @@ function Problem() {
             realizing it.
           </Text>
           <Text>
-            Employers also use race as a stand-in for a record. When New Jersey and New York City barred employers from
-            asking about records on applications, the racial gap in callbacks grew. White applicants went from getting
-            about 7% more callbacks than similar Black applicants to about 45% more <Cite id="agan2018" />.
+            Some employers also treat race as a stand-in for a criminal record, assuming Black applicants are more
+            likely to have one even when they do not <Cite id="agan2018" />.
           </Text>
         </Prose>
       </Section>
