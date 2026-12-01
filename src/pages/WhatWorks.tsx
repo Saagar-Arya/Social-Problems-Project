@@ -27,8 +27,7 @@ const myths: { myth: string; fact: ReactNode }[] = [
     fact: (
       <>
         When employers could no longer see records, some seemed to assume Black applicants had one, and the gap between
-        white and Black applicants grew <Cite id="agan2018" />. In Seattle, the change did not help people with records
-        find work <Cite id="rose2021" />.
+        white and Black applicants grew <Cite id="agan2018" />.
       </>
     ),
   },
