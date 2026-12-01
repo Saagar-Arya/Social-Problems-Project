@@ -20,6 +20,7 @@ function Cite({ id, page }: CiteProps) {
           {i > 0 && '; '}
           <Link
             asChild
+            display="inline"
             color="muted"
             textDecoration="underline"
             textDecorationColor="line"
