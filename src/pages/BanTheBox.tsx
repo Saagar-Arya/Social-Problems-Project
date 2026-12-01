@@ -77,7 +77,7 @@ const events: { year: string; title: string; body: ReactNode }[] = [
   },
   {
     year: '2018',
-    title: 'Employer groups promote second chance hiring',
+    title: 'Business and policy groups promote second chance hiring',
     body: (
       <>
         A national human resources group and a policy think tank make a business case for hiring people with records{' '}

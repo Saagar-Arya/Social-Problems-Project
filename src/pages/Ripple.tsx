@@ -135,7 +135,7 @@ function Ripple() {
           <Text>
             By the time an employer looks at an application, poverty and incarceration have already shaped who is
             applying and what is on their record. The research mostly shows these problems moving together rather than
-            in a clear order, so hiring rules alone are unlikely to close the gap <Cite id="western2010" />.
+            in a clear order, so hiring rules alone are unlikely to close the gap.
           </Text>
         </Prose>
       </Section>
