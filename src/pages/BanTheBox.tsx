@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Box, Flex, Heading, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import Cite from '../components/Cite';
 import { Page, Prose, Section } from '../components/Page';
+import { GuessQuiz } from '../components/Quiz';
 
 const events: { year: string; title: string; body: ReactNode }[] = [
   {
@@ -111,6 +112,19 @@ function BanTheBox() {
             less successful at changing how employers hire.
           </Text>
         </Prose>
+        <Box mt={8}>
+          <GuessQuiz
+            question="What percent of U.S. adults had a felony conviction in 2010?"
+            answer={8}
+            max={50}
+            initial={25}
+            reveal={
+              <Text>
+                About 8%, roughly 19 million people <Cite id="shannon2017" />.
+              </Text>
+            }
+          />
+        </Box>
       </Section>
 
       <Section title="Timeline">
@@ -147,16 +161,12 @@ function BanTheBox() {
         </Box>
       </Section>
 
-      <Section title="How the media covered it">
+      <Section title="Support for second chances">
         <Prose>
           <Text>
-            The 2016 study was covered differently depending on the audience. Mother Jones presented it as evidence of
-            employer racial bias <Cite id="patterson2016" />. JD Supra, read mostly by lawyers and employers, ran a post
-            arguing the laws may hurt the people they are meant to help <Cite id="crotty2016" />.
-          </Text>
-          <Text>
-            Over time, the framing shifted from racial justice to a business case. That framing reaches more people, but
-            it leaves race out and only works while employers are short on workers <Cite id="herring2022" />.
+            In 2018, a national group for human resources workers surveyed employees and managers about people with
+            criminal records. Many said they supported giving them a chance at work, but fewer said they would hire one
+            themselves <Cite id="shrm2018" />.
           </Text>
         </Prose>
         <SimpleGrid columns={{ base: 1, sm: 2 }} gap={5} mt={6} maxW="3xl">
@@ -164,18 +174,15 @@ function BanTheBox() {
             <Text fontFamily="heading" fontSize="4xl" fontWeight={700} color="accent" lineHeight={1}>
               ~50%
             </Text>
-            <Text mt={2}>of survey respondents were willing to work alongside someone with a record.</Text>
+            <Text mt={2}>of people surveyed would be willing to work alongside someone with a record.</Text>
           </Box>
           <Box bg="card" border="1px solid" borderColor="line" borderRadius="xl" p={6}>
             <Text fontFamily="heading" fontSize="4xl" fontWeight={700} color="accent" lineHeight={1}>
               33%
             </Text>
-            <Text mt={2}>of managers were willing to hire one.</Text>
+            <Text mt={2}>of managers would be willing to hire someone with a record.</Text>
           </Box>
         </SimpleGrid>
-        <Text mt={3} fontSize="sm">
-          <Cite id="shrm2018" />
-        </Text>
       </Section>
 
     </Page>

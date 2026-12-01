@@ -74,17 +74,12 @@ function Ripple() {
   const [active, setActive] = useState(0);
 
   return (
-    <Page path="/ripple-effect" kicker="The ripple effect" title="Hiring, poverty, and incarceration">
-      <Section>
-        <Prose>
-          <Text>
-            In 2010, about 8% of U.S. adults, roughly 19 million people, had a felony conviction{' '}
-            <Cite id="shannon2017" />. For them, hiring discrimination is hard to separate from poverty and mass
-            incarceration, because each one feeds the others. Click each step to follow the cycle.
-          </Text>
-        </Prose>
-      </Section>
-
+    <Page
+      path="/ripple-effect"
+      kicker="The ripple effect"
+      title="Hiring, poverty, and incarceration"
+      intro="Each one feeds the others. Click a step to follow the cycle."
+    >
       <Section>
         <SimpleGrid columns={{ base: 1, lg: 2 }} gap={{ base: 8, lg: 12 }} alignItems="center">
           <CycleWheel active={active} onSelect={setActive} />

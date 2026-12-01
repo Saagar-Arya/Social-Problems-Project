@@ -28,12 +28,6 @@ export const sources = {
     url: 'https://www.nelp.org/insights-research/ban-the-box-fair-chance-hiring-state-and-local-guide/',
     kind: 'Policy & advocacy',
   },
-  crotty2016: {
-    short: 'Crotty 2016',
-    full: 'Crotty, Cara Yates. 2016. "Will \'Ban the Box\' Backfire?" JD Supra, September 14.',
-    url: 'https://www.jdsupra.com/legalnews/will-ban-the-box-backfire-91826/',
-    kind: 'News & media',
-  },
   desmond2023: {
     short: 'Desmond 2023',
     full: 'Desmond, Matthew. 2023. Poverty, by America. New York: Crown.',
@@ -84,12 +78,6 @@ export const sources = {
     url: 'https://doi.org/10.1086/374403',
     research: true,
     kind: 'Research article',
-  },
-  patterson2016: {
-    short: 'Patterson 2016',
-    full: 'Patterson, Brandon E. 2016. "\'Ban the Box\' Helps Ex-Cons Find Work, but May Hurt Prospects for Law-Abiding Blacks." Mother Jones, June 17.',
-    url: 'https://www.motherjones.com/politics/2016/06/ban-box-study-black-jobs-criminal-history-applications/',
-    kind: 'News & media',
   },
   politifact2017: {
     short: 'Clark 2017',
