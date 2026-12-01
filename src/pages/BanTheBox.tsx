@@ -90,7 +90,10 @@ const events: { year: string; title: string; body: ReactNode }[] = [
     title: "Seattle's law shows little effect",
     body: (
       <>
-        The law did not meaningfully improve job outcomes for people with records <Cite id="rose2021" />.
+        Seattle&rsquo;s 2013 law kept most employers from asking about records on the application, but they could
+        still run a background check later in hiring. A study using Washington State records of people with criminal
+        convictions found their employment and earnings barely changed after the law took effect{' '}
+        <Cite id="rose2021" />.
       </>
     ),
   },
