@@ -81,7 +81,7 @@ export const sources = {
   },
   politifact2017: {
     short: 'Clark 2017',
-    full: 'Clark, Dan. 2017. "Yes, One in Three U.S. Adults Have a Criminal Record." PolitiFact New York, August 18.',
+    full: 'Clark, Dan. 2017. "How Many U.S. Adults Have a Criminal Record? Depends on How You Define It." PolitiFact, August 18.',
     url: 'https://www.politifact.com/factchecks/2017/aug/18/andrew-cuomo/yes-one-three-us-adults-have-criminal-record/',
     kind: 'Fact-check',
   },
